@@ -1,117 +1,75 @@
-<div align="center">
-
-# Olá, sou Maurício Oliveira 👋
-### **Senior Software Engineer & Java Software Architect**
-*Especialista em Sistemas Financeiros Transacionais, Arquitetura Distribuída, Alta Concorrência, Clean Architecture e DDD*
-
-[![Java 21](https://img.shields.io/badge/Java-21_LTS-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Spring Boot 3](https://img.shields.io/badge/Spring_Boot-3.3.4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Docker](https://img.shields.io/badge/Docker-Containers-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
-[![React](https://img.shields.io/badge/React-18_%2F_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-
-<br/>
-
-> *"Em sistemas de missão crítica, a integridade matemática dos dados, a idempotência e a ausência de deadlocks não são detalhes de implementação: são os alicerces fundamentais da arquitetura de software."*
-
-</div>
+# Maurício Oliveira — Desenvolvedor Full Stack Java
+### Spring Boot + React · Sistemas para escritórios contábeis · Reforma Tributária (IBS/CBS)
 
 ---
 
-## 🏛️ Sobre Mim & Perfil de Engenharia
-
-Engenheiro de Software com forte atuação no ecossistema **Java Enterprise (Java 21 + Spring Boot 3)** e arquitetura de microsserviços. Construo soluções voltadas para alta vazão, conformidade regulatória, integridade contábil e resiliência:
-
-* 🛡️ **Concorrência de Baixo Nível & Bancos de Dados:** Isolamento transacional ACID, eliminação de deadlocks via ordenação determinística de travas pessimistas (`SELECT FOR UPDATE`), controle de concorrência otimista (`@Version`) e bancos de alta escala (**PostgreSQL 16** com **Flyway**).
-* ⚡ **Core Banking & Engenharia Financeira:** Domínio estrito de **Partidas Dobradas (Double-Entry Bookkeeping)**, garantia do invariante contábil ($\sum \text{Débitos} = \sum \text{Créditos}$) e execução única (**Idempotência com chaves UUIDv7**).
-* 📐 **Arquitetura Limpa & DDD:** Modelagem orientada a domínio puro (**Domain-Driven Design**), Arquitetura Hexagonal (Ports & Adapters) e enforcement arquitetural automatizado com **ArchUnit**.
-* 🧪 **Qualidade Industrial:** Testes de integração de alta fidelidade com **Testcontainers** simulando concorrência real e contêineres efêmeros.
+## 👨‍💻 Sobre mim
+Desenvolvedor Full Stack com foco em **Java (Spring Boot)** e **React**, estudando programação desde 2020 e cursando pós-graduação em **Java com Inteligência Artificial**.  
+Atuo profissionalmente prestando suporte a sistemas contábeis e fiscais e desenvolvendo ferramentas de automação interna, o que me conferiu sólido domínio de negócio em **NFC-e/NF-e**, rotinas fiscais e na transição para a **Reforma Tributária (IBS/CBS)**.  
+**Aberto a vagas de Desenvolvedor Java pleno (remoto).**
 
 ---
 
-## 🌟 Projetos em Destaque (Featured Engineering Showcase)
+## 🚀 Projeto em Destaque: Central Contábil / NotaSync
 
-<div align="center">
+Plataforma SaaS voltada para a rotina de escritórios de contabilidade em Santa Catarina.
 
-### 1. 📊 [Central Contábil by MakerPixel • SaaS para Escritórios Contábeis](https://github.com/Mauricio-G-Oliveira/makerpixel-central-contabil)
-**Plataforma de Produtividade Contábil: Conciliação Multi-Bancos, Integração Oficial SCI Único & Auditoria Fiscal**
+* **Problema que resolve:** Elimina a cobrança manual de notas fiscais junto aos clientes do escritório contábil, capturando automaticamente os XMLs de NFC-e (modelo 65) emitidos e cancelados diretamente do webservice da SEF/SC, além de realizar a conciliação bancária multi-extratos e a conferência de alíquotas da Reforma Tributária.
+* **Status:** **Em programa piloto** (inscrições abertas para escritórios de SC).
 
-[![Portal Oficial](https://img.shields.io/badge/Website_Oficial-MakerPixel_Techsystem-00A3E0?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mauricio-g-oliveira.github.io/makerpixelsite/)
-[![Live Demo](https://img.shields.io/badge/Aplicação_Online-Acessar_Central_Contábil-10B981?style=for-the-badge&logo=github&logoColor=white)](https://mauricio-g-oliveira.github.io/makerpixel-central-contabil/)
-[![GitHub Repo](https://img.shields.io/badge/Repositório-Ver_Código_Fonte-black?style=for-the-badge&logo=github)](https://github.com/Mauricio-G-Oliveira/makerpixel-central-contabil)
+### Arquitetura Simplificada
 
-</div>
+```mermaid
+flowchart LR
+    A["React (Vite + TS)"] -->|REST / JWT| B["API Spring Boot 3"]
+    B --> C[("PostgreSQL / Flyway")]
+    B -->|AES-256-GCM| D["Cofre de Certificados A1"]
+    B -->|Conferência IBS/CBS| E["Calculadora Pública RTC"]
+    B -->|Sincronização Noturna| F["SEF/SC (NFC-e)"]
+```
 
-* **Conciliação Bancária Multi-Extratos:** Leitura e conferência automatizada de arquivos OFX, PDFs bancários nativos, CSV e TXT Sicoob de 9+ bancos brasileiros (Sicoob, Sicredi, Caixa, Banco do Brasil, Itaú, Bradesco, Santander, Inter, etc.).
-* **Integração Oficial com SCI Único:** Geração instantânea de lotes contábeis `UNICO_<Unidade>.txt` em formato UTF-8 com BOM (16 colunas separadas por vírgula) e relatório prévio de inconsistências (`PENDENCIAS_UNICO.csv`).
-* **NotaSync & Fiscal SEF/SC:** Captura automatizada de NFC-e direto da SEF/SC sem intermediários pagos e motor de conferência para a Reforma Tributária (IBS/CBS - LC 214/2025).
-* **Segurança e Privacidade Contábil:** Criptografia client-side com PBKDF2 (100k iterações), login individual, permissões por setor (Fiscal, Contábil, DP) e 100% de conformidade com a LGPD.
-* **Tech Stack:** Java 21 LTS, Spring Boot 3, React 19, TypeScript, PostgreSQL 16, Tailwind CSS, Docker.
+### Principais Decisões Técnicas
+1. **Cofre Criptografado (AES-256-GCM):** Armazenamento seguro de certificados digitais A1 dos clientes e contadores com criptografia autenticada em repouso.
+2. **Multi-Tenant com Isolamento por `escritorio_id`:** Separação lógica estrita dos dados e permissões entre escritórios e empresas da carteira.
+3. **Versionamento com Flyway:** Evolução rastreável e reproduzível do esquema do PostgreSQL através de migrations versionadas.
+4. **Fila de Auditoria com Idempotência:** Prevenção de duplicidade na importação de notas fiscais e conciliação de lançamentos contábeis.
+5. **Rotinas Noturnas com Cron Autenticado:** Sincronização programada (02:00) com segredo compartilhado para consultar notas sem sobrecarregar a infraestrutura local do escritório.
 
----
-
-<div align="center">
-
-### 2. 🏦 [Fintech Core Ledger & Instant Payment Engine](https://github.com/Mauricio-G-Oliveira/fintech-core-ledger)
-**Motor de Liquidação Financeira Instantânea, Conciliação e Ledger Imutável por Partidas Dobradas**
-
-[![Live Demo](https://img.shields.io/badge/Aplicação_Online-Acessar_Simulador_Live-10B981?style=for-the-badge&logo=github&logoColor=white)](https://mauricio-g-oliveira.github.io/fintech-core-ledger/)
-[![GitHub Repo](https://img.shields.io/badge/Repositório-Ver_Código_Fonte-black?style=for-the-badge&logo=github)](https://github.com/Mauricio-G-Oliveira/fintech-core-ledger)
-[![PRs Merged](https://img.shields.io/badge/Gitflow-4_PRs_Merged-8957E5?style=for-the-badge&logo=git&logoColor=white)](https://github.com/Mauricio-G-Oliveira/fintech-core-ledger/pulls?q=is%3Apr)
-
-</div>
-
-* **Arquitetura Limpa & DDD:** Domínio contábil puro isolado de dependências externas (`Money`, `Account`, `LedgerTransaction`, `LedgerEntry`).
-* **Double-Entry Bookkeeping:** Nenhuma conta sofre mutação direta; toda transação gera pernas imutáveis onde $\sum \text{DR} = \sum \text{CR}$ ($\Delta = \text{R\$} \, 0{,}00$).
-* **Deadlock-Free Locking:** Ordenação determinística de contas antes do bloqueio pessimista (`SELECT FOR UPDATE`), eliminando colisões de concorrência cruzada.
-* **Garantia de Idempotência:** Interceptor com chave `X-Idempotency-Key` (UUIDv7) para anular retentativas duplicadas de gateways.
-* **Simulador Live no GitHub Pages:** Interface interativa com teste de colisão em tempo real (5 requisições concorrentes simultâneas).
-* **Tech Stack:** Java 21 LTS, Spring Boot 3.3.4, PostgreSQL 16, Flyway, Testcontainers, ArchUnit, React, Vite, Tailwind CSS.
+🔗 **Links:** [Website Oficial (MakerPixel)](https://www.makerpixeltech.com.br) • [Demonstração da Central](https://mauricio-g-oliveira.github.io/makerpixel-central-contabil/) • [Repositório](https://github.com/Mauricio-G-Oliveira/makerpixel-central-contabil)
 
 ---
 
-<div align="center">
+## 📂 Outros Projetos
 
-### 3. 🎛️ [StageFlow Platform • Ecosystem Full-Stack Cloud](https://github.com/Mauricio-G-Oliveira/stageflow)
-**Plataforma Completa na Nuvem para Gestão de Palco, Músicos, Repertório e Contratos**
-
-[![Live Demo](https://img.shields.io/badge/Aplicação_Online-Acessar_PWA_Cloud-5A0FC8?style=for-the-badge&logo=github&logoColor=white)](https://mauricio-g-oliveira.github.io/stageflow/)
-[![Frontend Repo](https://img.shields.io/badge/Frontend-React_19_TypeScript-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://github.com/Mauricio-G-Oliveira/stageflow)
-[![Backend Repo](https://img.shields.io/badge/Backend-Java_21_Spring_Boot_3-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://github.com/Mauricio-G-Oliveira/stageflow-backend)
-
-</div>
-
-* **Sistema 100% Completo & Deploy em Nuvem:** Ecossistema desacoplado operando em produção com comunicação via API RESTful segura.
-* **Backend Enterprise:** Java 21 LTS, Spring Boot 3.3.4, Spring Security com autenticação JWT sem estado, PostgreSQL e Docker.
-* **Frontend Moderno:** React 19.2, TypeScript 6, Tailwind CSS v4 e PWA instalável com suporte offline e responsividade total.
-* **Destaques:** Gestão de cachês, geração automática de propostas comerciais em PDF, controle de setlist em tempo real e sincronização de eventos.
+* **[StageFlow](https://github.com/Mauricio-G-Oliveira/stageflow):** Plataforma web para gestão de bandas (shows, cachês, contratos e repertório) com React + TypeScript e Spring Boot 3 + PostgreSQL.  
+  *Status:* Em uso pela minha banda; versão comercial prevista para 2027.
+* **[fintech-core-ledger](https://github.com/Mauricio-G-Oliveira/fintech-core-ledger):** Projeto de estudo de um livro-razão financeiro por partidas dobradas com concorrência determinística (`SELECT FOR UPDATE`) para evitar deadlocks e interceptor de idempotência (UUIDv7).  
+  *Status:* Projeto de estudo com simulador live.
+* **[makerpixelsite](https://github.com/Mauricio-G-Oliveira/makerpixelsite):** Site estático institucional da MakerPixel Techsystem, com informações dos módulos e canal direto de atendimento.  
+  *Status:* Em produção.
+* **[banda-livert](https://github.com/Mauricio-G-Oliveira/banda-livert):** Site institucional e press kit digital para contratantes de shows da Banda Livert.  
+  *Status:* Em produção.
 
 ---
 
-## 🛠️ Competências & Arsenal Tecnológico
+## 🛠️ Stack Tecnológica
 
-| Categoria | Tecnologias & Práticas de Engenharia |
-| :--- | :--- |
-| **Linguagens & Runtimes** | Java 21 LTS (Virtual Threads, Records, Sealed Classes, Pattern Matching), TypeScript, SQL ANSI |
-| **Frameworks & Core** | Spring Boot 3.3, Spring Data JPA, Spring Security, Spring Validation, Actuator, Hibernate 6 |
-| **Concorrência & Transações** | Pessimistic Lock (`SELECT FOR UPDATE`), Optimistic Lock (`@Version`), Double-Entry Bookkeeping, Idempotência (UUIDv7) |
-| **Bancos de Dados & Cache** | PostgreSQL 16, Flyway Migrations, Redis (Distributed Locks), HikariCP (Connection Pool) |
-| **Mensageria & Streaming** | Apache Kafka, Event-Driven Architecture, Outbox Pattern |
-| **Qualidade & Testes** | Testcontainers (Real Container Testing), ArchUnit (Architectural Rules), JUnit 5, Mockito |
-| **DevOps & Cloud** | Docker, Docker Compose, Gitflow (Feature Branches & PRs), GitHub Actions CI/CD |
-| **Frontend & Mobile Web** | React 18 / 19, TypeScript, Vite, Tailwind CSS (v3 e v4), Progressive Web Apps (PWA) |
+* **Back-End:** Java 21, Spring Boot 3, Spring Security, Spring Data JPA, JWT, Flyway, Maven
+* **Front-End:** React, TypeScript, Vite, Tailwind CSS, HTML5, CSS3, JavaScript (ES6+)
+* **Banco de Dados & Infra:** PostgreSQL, Docker, Git, GitHub Flow, Linux
+* **Estudando:** Padrões avançados de microsserviços e mensageria assíncrona (RabbitMQ/Kafka)
 
 ---
 
-## 📊 Estatísticas do GitHub
+## 💡 Como eu trabalho
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Mauricio-G-Oliveira&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0b0f19&title_color=10b981&text_color=94a3b8&icon_color=06b6d4" alt="GitHub Stats" width="48%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Mauricio-G-Oliveira&layout=compact&theme=tokyonight&hide_border=true&bg_color=0b0f19&title_color=10b981&text_color=94a3b8" alt="Top Languages" width="45%" />
-</div>
+> *"Uso IA para acelerar o desenvolvimento, reviso e compreendo cada parte do código; pratico escrever código do zero diariamente (Java, React e SQL)."*
 
 ---
 
-<div align="center">
-  <p>💼 Aberto a oportunidades de alto impacto como <strong>Senior Software Engineer</strong> e <strong>Java Software Architect / Tech Lead</strong>.</p>
-</div>
+## 📬 Contato
+
+* **LinkedIn:** [linkedin.com/in/mauriciogoulartdev](https://www.linkedin.com/in/mauriciogoulartdev)
+* **E-mail:** [mauriciogoulart.deoliveira37@gmail.com](mailto:mauriciogoulart.deoliveira37@gmail.com)
+* **WhatsApp:** [(48) 98457-0272](https://wa.me/5548984570272)
+* **Localização:** Tubarão, Santa Catarina — Brasil
